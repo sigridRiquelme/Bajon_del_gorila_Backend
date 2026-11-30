@@ -187,6 +187,40 @@ http://localhost:8080/swagger-ui/index.html
 
 Las operaciones protegidas requieren autenticación y los permisos correspondientes.
 
+
 ## Estructura del backend
 
+La aplicación está organizada en una arquitectura por capas.
+
 ```text
+src/
+└── main/
+    ├── java/
+    │   └── cl/bajondelgorila/backend/
+    │       ├── config/
+    │       ├── controller/
+    │       ├── dto/
+    │       ├── model/
+    │       ├── repository/
+    │       ├── security/
+    │       └── service/
+    │
+    └── resources/
+        ├── application.properties
+        └── productos-iniciales/
+```
+
+### Arquitectura
+
+El backend utiliza una arquitectura por capas:
+
+**Controller → Service → Repository → MySQL**
+
+- **Controller:** recibe las peticiones HTTP.
+- **Service:** contiene la lógica de negocio.
+- **Repository:** realiza las operaciones sobre la base de datos mediante JPA.
+- **Model:** representa las entidades del sistema.
+- **DTO:** permite transferir datos entre el cliente y el backend.
+- **Config:** contiene configuraciones e inicialización.
+- **Security:** gestiona la autenticación mediante JWT.
+
