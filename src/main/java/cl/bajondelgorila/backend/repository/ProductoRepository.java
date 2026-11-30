@@ -1,3 +1,4 @@
+
 package cl.bajondelgorila.backend.repository;
 
 import java.util.List;
@@ -21,5 +22,10 @@ public interface ProductoRepository
 
     boolean existsByCategoriaIdCategoria(
         Long idCategoria
+    );
+
+    // EVITA DUPLICAR PRODUCTOS INICIALES
+    boolean existsByNombreIgnoreCase(
+        String nombre
     );
 }
